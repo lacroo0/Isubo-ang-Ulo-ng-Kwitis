@@ -215,22 +215,25 @@
         playLaunch(pan = 0) {
             if (!this._canSpawnVoice()) return;
             const t = this.ctx.currentTime;
-            const dur = 0.42;
+            const dur = 0.52;
             this._trackVoice(dur);
 
             const dest = this._createPanner(pan);
+
+            // Ignition pop + airy rocket tail whoosh
             const src = this.ctx.createBufferSource();
             src.buffer = this.noiseBuffer;
 
             const filter = this.ctx.createBiquadFilter();
             filter.type = 'bandpass';
-            filter.frequency.setValueAtTime(320, t);
-            filter.frequency.exponentialRampToValueAtTime(1650, t + dur);
-            filter.Q.setValueAtTime(2.4, t);
+            filter.frequency.setValueAtTime(480, t);
+            filter.frequency.exponentialRampToValueAtTime(1900, t + 0.14);
+            filter.frequency.exponentialRampToValueAtTime(750, t + dur);
+            filter.Q.setValueAtTime(1.1, t);
 
             const gain = this.ctx.createGain();
             gain.gain.setValueAtTime(0.001, t);
-            gain.gain.linearRampToValueAtTime(0.18, t + 0.05);
+            gain.gain.linearRampToValueAtTime(0.24, t + 0.03);
             gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
             src.connect(filter);
@@ -241,107 +244,131 @@
             src.stop(t + dur);
         }
 
-        playWhistle(pan = 0, dur = 0.6) {
+        playWhistle(pan = 0, dur = 0.55) {
+            // Breathy screeching rocket rush (filtered noise, no toy-bird sine chirp)
             if (!this._canSpawnVoice()) return;
             const t = this.ctx.currentTime;
             this._trackVoice(dur);
 
             const dest = this._createPanner(pan);
-            const osc = this.ctx.createOscillator();
-            osc.type = 'sine';
-            const startFreq = 720 + Math.random() * 240;
-            const endFreq = startFreq + 1150 + Math.random() * 450;
-            osc.frequency.setValueAtTime(startFreq, t);
-            osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+            const src = this.ctx.createBufferSource();
+            src.buffer = this.noiseBuffer;
+
+            const bp = this.ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(950, t);
+            bp.frequency.exponentialRampToValueAtTime(2400, t + dur * 0.85);
+            bp.Q.setValueAtTime(7.5, t);
 
             const gain = this.ctx.createGain();
             gain.gain.setValueAtTime(0.001, t);
-            gain.gain.linearRampToValueAtTime(0.085, t + 0.06);
+            gain.gain.linearRampToValueAtTime(0.16, t + 0.06);
             gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
-            osc.connect(gain);
+            src.connect(bp);
+            bp.connect(gain);
             gain.connect(dest);
 
-            osc.start(t);
-            osc.stop(t + dur);
+            src.start(t, Math.random() * 0.4, dur);
+            src.stop(t + dur);
         }
 
         playExplosion(intensity = 1.0, pan = 0) {
             if (!this._canSpawnVoice()) return;
             const t = this.ctx.currentTime;
-            const dur = 0.95;
+            const dur = 1.45;
             this._trackVoice(dur);
 
             const dest = this._createPanner(pan);
-            const scale = Math.max(0.45, Math.min(1.4, intensity));
+            const scale = Math.max(0.5, Math.min(1.45, intensity));
 
-            // 1. Deep bass impact
+            // 1. Sharp initial shell crack (punchy transient)
+            const crackOsc = this.ctx.createOscillator();
+            crackOsc.type = 'triangle';
+            crackOsc.frequency.setValueAtTime(175 + Math.random() * 35, t);
+            crackOsc.frequency.exponentialRampToValueAtTime(36, t + 0.14);
+
+            const crackGain = this.ctx.createGain();
+            crackGain.gain.setValueAtTime(0.65 * scale, t);
+            crackGain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+
+            crackOsc.connect(crackGain);
+            crackGain.connect(dest);
+            crackOsc.start(t);
+            crackOsc.stop(t + 0.18);
+
+            // 2. Deep chest-thumping sub-bass boom
             const subOsc = this.ctx.createOscillator();
             subOsc.type = 'sine';
-            subOsc.frequency.setValueAtTime(125 + Math.random() * 25, t);
-            subOsc.frequency.exponentialRampToValueAtTime(32, t + 0.34);
+            subOsc.frequency.setValueAtTime(72 + Math.random() * 14, t);
+            subOsc.frequency.exponentialRampToValueAtTime(24, t + 0.52);
 
             const subGain = this.ctx.createGain();
-            subGain.gain.setValueAtTime(0.55 * scale, t);
-            subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+            subGain.gain.setValueAtTime(0.7 * scale, t);
+            subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.58);
 
             subOsc.connect(subGain);
             subGain.connect(dest);
             subOsc.start(t);
-            subOsc.stop(t + 0.4);
+            subOsc.stop(t + 0.6);
 
-            // 2. Explosive noise burst
+            // 3. Full-bodied explosive roar & echoing rumble tail
             const noise = this.ctx.createBufferSource();
             noise.buffer = this.noiseBuffer;
 
             const lp = this.ctx.createBiquadFilter();
             lp.type = 'lowpass';
-            lp.frequency.setValueAtTime(2400 + Math.random() * 700, t);
-            lp.frequency.exponentialRampToValueAtTime(260, t + dur);
+            lp.frequency.setValueAtTime(3200 + Math.random() * 600, t);
+            lp.frequency.exponentialRampToValueAtTime(380, t + 0.25);
+            lp.frequency.exponentialRampToValueAtTime(110, t + dur);
 
             const nGain = this.ctx.createGain();
-            nGain.gain.setValueAtTime(0.42 * scale, t);
+            nGain.gain.setValueAtTime(0.72 * scale, t);
+            nGain.gain.exponentialRampToValueAtTime(0.18 * scale, t + 0.22);
             nGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
             noise.connect(lp);
             lp.connect(nGain);
             nGain.connect(dest);
-            noise.start(t, Math.random() * 0.6, dur);
+            noise.start(t, Math.random() * 0.4, dur);
             noise.stop(t + dur);
 
-            // 3. Subtle high-frequency crackle
-            this.playSparkle(2, pan, 0.14 * scale);
+            // 4. Authentic dry noise crackles (no chirping oscillators)
+            this.playSparkle(4, pan, 0.15 * scale);
         }
 
-        playSparkle(count = 3, pan = 0, baseGain = 0.06) {
+        playSparkle(count = 4, pan = 0, baseGain = 0.14) {
             if (!this._canSpawnVoice()) return;
             const t = this.ctx.currentTime;
             const dest = this._createPanner(pan);
 
             for (let i = 0; i < count; i++) {
-                const offset = 0.08 + Math.random() * 0.38;
-                const dur = 0.07 + Math.random() * 0.08;
-                const osc = this.ctx.createOscillator();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(2200 + Math.random() * 2600, t + offset);
-                osc.frequency.exponentialRampToValueAtTime(900 + Math.random() * 600, t + offset + dur);
+                const offset = 0.08 + Math.random() * 0.55;
+                const dur = 0.018 + Math.random() * 0.025;
+                const src = this.ctx.createBufferSource();
+                src.buffer = this.noiseBuffer;
+
+                const hp = this.ctx.createBiquadFilter();
+                hp.type = 'bandpass';
+                hp.frequency.setValueAtTime(2600 + Math.random() * 2800, t + offset);
+                hp.Q.setValueAtTime(1.8, t + offset);
 
                 const gain = this.ctx.createGain();
-                gain.gain.setValueAtTime(0.001, t + offset);
-                gain.gain.linearRampToValueAtTime(baseGain * (0.6 + Math.random() * 0.5), t + offset + 0.01);
+                gain.gain.setValueAtTime(baseGain * (0.6 + Math.random() * 0.6), t + offset);
                 gain.gain.exponentialRampToValueAtTime(0.001, t + offset + dur);
 
-                osc.connect(gain);
+                src.connect(hp);
+                hp.connect(gain);
                 gain.connect(dest);
-                osc.start(t + offset);
-                osc.stop(t + offset + dur + 0.02);
+                src.start(t + offset, Math.random() * 1.2, dur);
+                src.stop(t + offset + dur + 0.01);
             }
         }
 
         playFinale(pan = 0) {
             if (!this._canSpawnVoice()) return;
-            this.playExplosion(1.35, pan);
-            setTimeout(() => this.playSparkle(5, pan * 0.6, 0.085), 110);
+            this.playExplosion(1.4, pan);
+            setTimeout(() => this.playSparkle(7, pan * 0.5, 0.18), 90);
         }
     }
 

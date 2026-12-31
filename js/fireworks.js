@@ -78,6 +78,15 @@
                 this.y += this.vy * dt;
                 this.vy += 160 * dt;
                 engine.spawnTrailSpark(this.x, this.y, dir > 0 ? '#e01e37' : '#ffd76a', 2.1);
+            } else if (this.motion === 'kwitis') {
+                // Fast slight bamboo-stick wobble as it shoots up
+                this.x += (this.vx + Math.sin(this.age * 28 + this.phase) * 38) * dt;
+                this.y += this.vy * dt;
+                this.vy += 150 * dt;
+                engine.spawnTrailSpark(this.x, this.y, '#ffd76a', 2.4);
+                if (Math.random() < 0.6) {
+                    engine.spawnTrailSpark(this.x, this.y, '#fff6e9', 1.6);
+                }
             } else {
                 this.x += this.vx * dt;
                 this.y += this.vy * dt;
@@ -325,7 +334,9 @@
             const baseVel = -Math.sqrt(2 * 180 * distance + 16000) * this.config.launchPower;
             const pan = xRatio * 2 - 1;
 
-            if (opts.whistle) {
+            if (type === 'kwitis' || opts.kwitis) {
+                this.audio.playKwitis(pan, 0.6);
+            } else if (opts.whistle) {
                 this.audio.playWhistle(pan, 0.58);
             } else {
                 this.audio.playLaunch(pan);
@@ -360,7 +371,7 @@
                 return;
             }
 
-            const motion = opts.motion || (type === 'spiral' ? 'spiral' : type === 'corkscrew' ? 'corkscrew' : 'straight');
+            const motion = opts.motion || (type === 'kwitis' ? 'kwitis' : type === 'spiral' ? 'spiral' : type === 'corkscrew' ? 'corkscrew' : 'straight');
 
             this.rockets.push(new Rocket({
                 x: startX,
@@ -408,6 +419,31 @@
             const mobileFactor = this.isMobile ? 0.48 : 0.78;
             const density = this.config.particleDensity * mobileFactor;
             const pan = (x / this.width) * 2 - 1;
+
+            if (type === 'kwitis') {
+                this.audio.playKwitisBang(pan);
+                this.addShake(4.2 * scale);
+                this.triggerFlash(0.28);
+                const count = Math.round(52 * density);
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = (140 + Math.random() * 240) * scale;
+                    this.pool.spawn({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        gravity: 165,
+                        drag: 0.968,
+                        maxLife: 0.75 + Math.random() * 0.35,
+                        size: 2.6,
+                        color: i % 2 === 0 ? '#fff6e9' : colors[i % colors.length],
+                        maxTrail: 7,
+                        twinkle: true
+                    });
+                }
+                return;
+            }
 
             if (type === 'finale-storm') {
                 this.audio.playFinale(pan);

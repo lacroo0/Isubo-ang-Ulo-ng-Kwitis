@@ -145,9 +145,11 @@
                 this.app.audio.setSfxVolume(v);
             });
 
-            showCdEl.addEventListener('change', (e) => {
-                this.app.countdown.setDisplayEnabled(e.target.checked);
-            });
+            if (showCdEl) {
+                showCdEl.addEventListener('change', (e) => {
+                    this.app.countdown.setDisplayEnabled(e.target.checked);
+                });
+            }
 
             glowEl.addEventListener('change', (e) => {
                 this.app.engine.setConfig({ glowEnabled: e.target.checked });
@@ -180,7 +182,7 @@
                 densityEl.value = '1.0';
                 trailsEl.value = '0.14';
                 sfxVolEl.value = '0.85';
-                showCdEl.checked = true;
+                if (showCdEl) showCdEl.checked = true;
                 glowEl.checked = true;
                 msgEl.value = 'HAPPY NEW YEAR 2027';
 

@@ -167,11 +167,6 @@
                 this.ui.showCelebration();
             }, 1800);
 
-            const fadeBlack = setTimeout(() => {
-                if (this.state !== 'FINALE') return;
-                this.ui.setFadeToBlack(true);
-            }, 6500);
-
             // Keep celebratory fireworks popping in the background during Finale
             const types = ['peony', 'ring', 'chrysanthemum', 'willow', 'spiral'];
             for (let i = 1; i <= 4; i++) {
@@ -187,7 +182,7 @@
                 this.finaleTimers.push(t);
             }
 
-            this.finaleTimers.push(burst1, showFooter, fadeBlack);
+            this.finaleTimers.push(burst1, showFooter);
         }
 
         replayShow() {

@@ -217,16 +217,22 @@
         }
 
         setPhase(label, showTimer = false) {
-            this.phaseLabel.textContent = label;
-            if (showTimer) {
-                this.timerBadge.classList.remove('hidden');
-            } else {
-                this.timerBadge.classList.add('hidden');
+            if (this.phaseLabel) {
+                this.phaseLabel.textContent = label;
+            }
+            if (this.timerBadge) {
+                if (showTimer) {
+                    this.timerBadge.classList.remove('hidden');
+                } else {
+                    this.timerBadge.classList.add('hidden');
+                }
             }
         }
 
         updateShowTimer(secondsRemaining) {
-            this.timerBadge.textContent = `${secondsRemaining.toFixed(1)}s`;
+            if (this.timerBadge) {
+                this.timerBadge.textContent = `${secondsRemaining.toFixed(1)}s`;
+            }
         }
 
         showOpening() {

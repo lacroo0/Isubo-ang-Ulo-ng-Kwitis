@@ -117,42 +117,12 @@ body[data-state="opening"] #btn-screenshot {
     z-index: 30;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     pointer-events: none;
 }
 
 .top-bar > * {
     pointer-events: auto;
-}
-
-.status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.4rem 0.8rem;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(10px);
-    font-family: var(--font-tech);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-}
-
-.timer-badge {
-    padding: 0.1rem 0.45rem;
-    border-radius: 999px;
-    background: rgba(255, 42, 84, 0.22);
-    color: #ff8fa3;
-    font-variant-numeric: tabular-nums;
 }
 
 .top-actions {

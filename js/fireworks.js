@@ -5,23 +5,33 @@
 
     const THEME_UI_COLORS = {
         'crimson-imperial': { primary: '#ff2a54', title: '#ffd23f', sub: '#4fe0ff', body: '#27b7f5' },
+        'blood-red':        { primary: '#dc2626', title: '#fca5a5', sub: '#ff4d6d', body: '#991b1b' },
         'pinoy-fiesta':     { primary: '#ff2a54', title: '#ffd23f', sub: '#00f5d4', body: '#00bbf9' },
         'cyber-manila':     { primary: '#ff0055', title: '#00f5d4', sub: '#9b5de5', body: '#1f1638' },
         'gold-blood':       { primary: '#b11226', title: '#ffd76a', sub: '#ff9e00', body: '#500b16' },
+        'royal-gold':       { primary: '#f59e0b', title: '#fef08a', sub: '#fde047', body: '#b45309' },
         'arctic-aurora':    { primary: '#4fe0ff', title: '#ffffff', sub: '#a855f7', body: '#0284c7' },
+        'ocean-cobalt':     { primary: '#3b82f6', title: '#93c5fd', sub: '#22d3ee', body: '#1d4ed8' },
         'solar-flare':      { primary: '#ff5400', title: '#ffd23f', sub: '#ff9e00', body: '#c2410c' },
         'emerald-jade':     { primary: '#10b981', title: '#a7f3d0', sub: '#ffd23f', body: '#047857' },
+        'toxic-lime':       { primary: '#84cc16', title: '#d9f99d', sub: '#22d3ee', body: '#4d7c0f' },
+        'sakura-rose':      { primary: '#fb7185', title: '#fbcfe8', sub: '#f472b6', body: '#e11d48' },
         'violet-storm':     { primary: '#ec4899', title: '#f472b6', sub: '#38bdf8', body: '#7e22ce' }
     };
 
     const PRESET_PALETTES = {
         'crimson-imperial': ['#ff2a54', '#b11226', '#ffd76a', '#fff6e9', '#ff4d6d'],
+        'blood-red': ['#dc2626', '#991b1b', '#7f1d1d', '#ef4444', '#fca5a5', '#fff1f2'],
         'gold-blood': ['#ffd76a', '#ff9e00', '#b11226', '#fff6e9'],
+        'royal-gold': ['#ffd76a', '#f59e0b', '#fef08a', '#ffffff', '#d97706'],
         'pinoy-fiesta': ['#ff2a54', '#ffd23f', '#00bbf9', '#00f5d4', '#fff6e9', '#f15bb5'],
         'cyber-manila': ['#ff0055', '#00f5d4', '#ffd76a', '#9b5de5', '#fff6e9'],
         'arctic-aurora': ['#4fe0ff', '#00f5d4', '#a855f7', '#ffffff', '#7dd3fc'],
+        'ocean-cobalt': ['#3b82f6', '#60a5fa', '#22d3ee', '#93c5fd', '#ffffff'],
         'solar-flare': ['#ff5400', '#ff9e00', '#ffd23f', '#fff6e9', '#ff2a54'],
         'emerald-jade': ['#10b981', '#34d399', '#a7f3d0', '#ffd23f', '#ffffff'],
+        'toxic-lime': ['#84cc16', '#a3e635', '#d9f99d', '#22d3ee', '#ffffff'],
+        'sakura-rose': ['#fb7185', '#f472b6', '#fbcfe8', '#ffffff', '#fda4af'],
         'violet-storm': ['#a855f7', '#ec4899', '#38bdf8', '#ffffff', '#f472b6']
     };
 

@@ -12,6 +12,21 @@
     75% { transform: translate(-1px, 2px) rotate(2deg); }
 }
 
+@keyframes mascotBlastOff {
+    0% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    20% {
+        transform: translate(-50%, -58%) scale(1.05) rotate(-2deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -145vh) scale(0.35) rotate(4deg);
+        opacity: 0;
+    }
+}
+
 @keyframes sparkPulse {
     0%, 100% { transform: translate(126px, 268px) scale(0.9) rotate(0deg); }
     50% { transform: translate(126px, 268px) scale(1.25) rotate(22deg); }
@@ -49,6 +64,10 @@
 
 .mascot.lit svg {
     animation: mascotLitJitter 0.25s linear infinite;
+}
+
+.mascot-launch.fly {
+    animation: mascotBlastOff 0.72s cubic-bezier(0.22, 0.68, 0.35, 1) forwards;
 }
 
 .mascot .spark {

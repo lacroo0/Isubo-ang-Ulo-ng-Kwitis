@@ -96,9 +96,38 @@
             // Fade out rock music before fireworks become dominant
             this.audio.fadeOutMusic(650);
 
+            // Launch the Kwitis mascot flying upward with its iconic "weeeeeeee" sound
+            this._launchMascotSkyward();
+
             this.choreography.start(() => {
                 this._triggerGrandFinale();
             });
+        }
+
+        _launchMascotSkyward() {
+            const el = document.getElementById('mascot-launch');
+            if (!el) return;
+            this.audio.playKwitis(0, 0.72);
+            el.classList.remove('hidden', 'fly');
+            void el.offsetWidth;
+            el.classList.add('fly');
+
+            // Spawn rising spark trail along center as the mascot blasts off
+            for (let i = 0; i < 6; i++) {
+                const st = setTimeout(() => {
+                    if (this.state !== 'SHOW') return;
+                    const y = this.engine.height * (0.58 - i * 0.08);
+                    this.engine.spawnTrailSpark(this.engine.width * 0.5, y, '#ffd23f', 3.0);
+                    this.engine.spawnTrailSpark(this.engine.width * 0.5, y + 10, '#fff6e9', 2.2);
+                }, i * 75);
+                this.finaleTimers.push(st);
+            }
+
+            const hideTimer = setTimeout(() => {
+                el.classList.add('hidden');
+                el.classList.remove('fly');
+            }, 780);
+            this.finaleTimers.push(hideTimer);
         }
 
         _triggerGrandFinale() {

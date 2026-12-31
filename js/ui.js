@@ -178,8 +178,8 @@
                 presetEl.value = 'crimson-imperial';
                 sizeEl.value = '1.0';
                 powerEl.value = '1.0';
-                shakeEl.value = '1.0';
-                densityEl.value = '1.0';
+                shakeEl.value = '0.4';
+                densityEl.value = '0.9';
                 trailsEl.value = '0.14';
                 sfxVolEl.value = '0.85';
                 if (showCdEl) showCdEl.checked = true;
@@ -188,8 +188,8 @@
 
                 document.getElementById('val-size').textContent = '1.00x';
                 document.getElementById('val-power').textContent = '1.00x';
-                document.getElementById('val-shake').textContent = '100%';
-                document.getElementById('val-density').textContent = '100%';
+                document.getElementById('val-shake').textContent = '40%';
+                document.getElementById('val-density').textContent = '90%';
                 document.getElementById('val-trails').textContent = 'Normal';
                 document.getElementById('val-sfx-vol').textContent = '85%';
 
@@ -198,8 +198,8 @@
                     featuredType: 'balanced',
                     explosionSize: 1.0,
                     launchPower: 1.0,
-                    shakeIntensity: 1.0,
-                    particleDensity: 1.0,
+                    shakeIntensity: 0.4,
+                    particleDensity: 0.9,
                     trailFade: 0.14,
                     glowEnabled: true,
                     finaleMessage: 'HAPPY NEW YEAR 2027'

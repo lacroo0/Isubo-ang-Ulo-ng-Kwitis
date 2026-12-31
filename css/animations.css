@@ -17,12 +17,20 @@
         transform: translate(-50%, -50%) scale(1) rotate(0deg);
         opacity: 1;
     }
-    20% {
-        transform: translate(-50%, -58%) scale(1.05) rotate(-2deg);
+    15% {
+        transform: translate(-50%, -54%) scale(1.06) rotate(-3deg);
         opacity: 1;
     }
+    45% {
+        transform: translate(-48%, -92%) scale(0.92) rotate(3deg);
+        opacity: 1;
+    }
+    75% {
+        transform: translate(-52%, -142%) scale(0.7) rotate(-2deg);
+        opacity: 0.95;
+    }
     100% {
-        transform: translate(-50%, -145vh) scale(0.35) rotate(4deg);
+        transform: translate(-50%, -185vh) scale(0.4) rotate(2deg);
         opacity: 0;
     }
 }
@@ -67,7 +75,7 @@
 }
 
 .mascot-launch.fly {
-    animation: mascotBlastOff 0.72s cubic-bezier(0.22, 0.68, 0.35, 1) forwards;
+    animation: mascotBlastOff 1.15s cubic-bezier(0.22, 0.65, 0.35, 1) forwards;
 }
 
 .mascot .spark {

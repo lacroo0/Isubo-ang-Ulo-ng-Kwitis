@@ -419,6 +419,81 @@
             osc.stop(t + dur);
         }
 
+        playMascotWeee(dur = 1.15) {
+            // Iconic loud rising "weeeeeeee!" whistle for the mascot blast-off after countdown
+            if (!this._canSpawnVoice()) return;
+            const t = this.ctx.currentTime;
+            this._trackVoice(dur);
+
+            const dest = this._createPanner(0);
+
+            // 1. Expressive rising whistle ("weeeeeeee") with slight bamboo-kwitis vibrato
+            const whistle = this.ctx.createOscillator();
+            whistle.type = 'sine';
+            whistle.frequency.setValueAtTime(520, t);
+            whistle.frequency.exponentialRampToValueAtTime(1450, t + dur * 0.45);
+            whistle.frequency.exponentialRampToValueAtTime(2400, t + dur * 0.92);
+
+            const harmonic = this.ctx.createOscillator();
+            harmonic.type = 'triangle';
+            harmonic.frequency.setValueAtTime(1040, t);
+            harmonic.frequency.exponentialRampToValueAtTime(2900, t + dur * 0.45);
+            harmonic.frequency.exponentialRampToValueAtTime(4200, t + dur * 0.92);
+
+            const lfo = this.ctx.createOscillator();
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(18, t);
+            const lfoGain = this.ctx.createGain();
+            lfoGain.gain.setValueAtTime(32, t);
+            lfo.connect(lfoGain);
+            lfoGain.connect(whistle.frequency);
+
+            const wGain = this.ctx.createGain();
+            wGain.gain.setValueAtTime(0.001, t);
+            wGain.gain.linearRampToValueAtTime(0.32, t + 0.08);
+            wGain.gain.setValueAtTime(0.30, t + dur * 0.72);
+            wGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+            const hGain = this.ctx.createGain();
+            hGain.gain.setValueAtTime(0.001, t);
+            hGain.gain.linearRampToValueAtTime(0.11, t + 0.08);
+            hGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+            whistle.connect(wGain);
+            harmonic.connect(hGain);
+            wGain.connect(dest);
+            hGain.connect(dest);
+
+            // 2. Rocket thrust air-hiss underneath
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = this.noiseBuffer;
+
+            const bp = this.ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(950, t);
+            bp.frequency.exponentialRampToValueAtTime(3600, t + dur);
+            bp.Q.setValueAtTime(2.6, t);
+
+            const nGain = this.ctx.createGain();
+            nGain.gain.setValueAtTime(0.001, t);
+            nGain.gain.linearRampToValueAtTime(0.24, t + 0.06);
+            nGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+            noise.connect(bp);
+            bp.connect(nGain);
+            nGain.connect(dest);
+
+            whistle.start(t);
+            harmonic.start(t);
+            lfo.start(t);
+            noise.start(t, Math.random() * 0.4, dur);
+
+            whistle.stop(t + dur);
+            harmonic.stop(t + dur);
+            lfo.stop(t + dur);
+            noise.stop(t + dur);
+        }
+
         playKwitisBang(pan = 0) {
             // Iconic snappy "PAK!" firecracker pop at the peak
             if (!this._canSpawnVoice()) return;

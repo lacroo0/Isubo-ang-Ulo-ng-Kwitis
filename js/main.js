@@ -93,40 +93,54 @@
             this.ui.setPhase('FIREWORKS SHOW', true);
             this.ui.updateShowTimer(10.0);
 
-            // Fade out rock music before fireworks become dominant
-            this.audio.fadeOutMusic(650);
+            // Fade out rock music quickly so the mascot's "weeeeeeee" blast-off stands out
+            this.audio.fadeOutMusic(350);
 
             // Launch the Kwitis mascot flying upward with its iconic "weeeeeeee" sound
             this._launchMascotSkyward();
 
-            this.choreography.start(() => {
-                this._triggerGrandFinale();
-            });
+            const startShowTimer = setTimeout(() => {
+                if (this.state !== 'SHOW') return;
+                this.choreography.start(() => {
+                    this._triggerGrandFinale();
+                });
+            }, 700);
+            this.finaleTimers.push(startShowTimer);
         }
 
         _launchMascotSkyward() {
             const el = document.getElementById('mascot-launch');
             if (!el) return;
-            this.audio.playKwitis(0, 0.72);
+            this.audio.playMascotWeee(1.15);
             el.classList.remove('hidden', 'fly');
             void el.offsetWidth;
             el.classList.add('fly');
 
             // Spawn rising spark trail along center as the mascot blasts off
-            for (let i = 0; i < 6; i++) {
+            for (let i = 0; i < 18; i++) {
                 const st = setTimeout(() => {
                     if (this.state !== 'SHOW') return;
-                    const y = this.engine.height * (0.58 - i * 0.08);
-                    this.engine.spawnTrailSpark(this.engine.width * 0.5, y, '#ffd23f', 3.0);
-                    this.engine.spawnTrailSpark(this.engine.width * 0.5, y + 10, '#fff6e9', 2.2);
-                }, i * 75);
+                    const progress = i / 17;
+                    const x = this.engine.width * 0.5 + Math.sin(i * 0.9) * 14;
+                    const y = this.engine.height * (0.64 - progress * 0.58);
+                    this.engine.spawnTrailSpark(x, y, '#ffd23f', 3.2);
+                    this.engine.spawnTrailSpark(x + (Math.random() - 0.5) * 12, y + 12, '#fff6e9', 2.4);
+                }, i * 50);
                 this.finaleTimers.push(st);
             }
+
+            // Celebratory pop as the mascot reaches the sky
+            const peakBurst = setTimeout(() => {
+                if (this.state !== 'SHOW') return;
+                this.audio.playKwitisBang(0);
+                this.engine.explode(this.engine.width * 0.5, this.engine.height * 0.16, 'peony', ['#ffd76a', '#ff2a54', '#fff6e9'], 1.05);
+            }, 950);
+            this.finaleTimers.push(peakBurst);
 
             const hideTimer = setTimeout(() => {
                 el.classList.add('hidden');
                 el.classList.remove('fly');
-            }, 780);
+            }, 1200);
             this.finaleTimers.push(hideTimer);
         }
 

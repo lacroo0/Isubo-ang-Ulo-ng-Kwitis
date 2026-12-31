@@ -1,0 +1,20 @@
+@media (max-width: 640px) {
+    .opening-card {
+        padding: 1.5rem 1.15rem;
+        border-radius: 18px;
+    }
+
+    .celebration-bar {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .celebration-bar .btn-accent {
+        flex: 1 1 100%;
+    }
+
+    .celebration-bar .btn-dark,
+    .celebration-bar .btn-subtle {
+        flex: 1;
+    }
+}

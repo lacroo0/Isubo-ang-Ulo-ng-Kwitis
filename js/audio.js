@@ -365,6 +365,103 @@
             }
         }
 
+        playKwitis(pan = 0, dur = 0.62) {
+            // Iconic Pinoy Kwitis: gritty airy rising screech ("SHHHWEEEEEEE...")
+            if (!this._canSpawnVoice()) return;
+            const t = this.ctx.currentTime;
+            this._trackVoice(dur);
+
+            const dest = this._createPanner(pan);
+
+            // 1. Gritty air-hiss tail (bandpass noise sweeping up)
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = this.noiseBuffer;
+
+            const bp = this.ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(1100, t);
+            bp.frequency.exponentialRampToValueAtTime(3400 + Math.random() * 600, t + dur);
+            bp.Q.setValueAtTime(4.2, t);
+
+            const nGain = this.ctx.createGain();
+            nGain.gain.setValueAtTime(0.001, t);
+            nGain.gain.linearRampToValueAtTime(0.24, t + 0.04);
+            nGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+            noise.connect(bp);
+            bp.connect(nGain);
+            nGain.connect(dest);
+            noise.start(t, Math.random() * 0.5, dur);
+            noise.stop(t + dur);
+
+            // 2. Subtle sawtooth screech filtered through narrow bandpass for that bamboo-tube whistle
+            const osc = this.ctx.createOscillator();
+            osc.type = 'sawtooth';
+            const f0 = 620 + Math.random() * 140;
+            osc.frequency.setValueAtTime(f0, t);
+            osc.frequency.exponentialRampToValueAtTime(f0 * 2.9, t + dur);
+
+            const oscBp = this.ctx.createBiquadFilter();
+            oscBp.type = 'bandpass';
+            oscBp.frequency.setValueAtTime(f0 * 1.4, t);
+            oscBp.frequency.exponentialRampToValueAtTime(f0 * 3.1, t + dur);
+            oscBp.Q.setValueAtTime(6.0, t);
+
+            const oGain = this.ctx.createGain();
+            oGain.gain.setValueAtTime(0.001, t);
+            oGain.gain.linearRampToValueAtTime(0.09, t + 0.05);
+            oGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+            osc.connect(oscBp);
+            oscBp.connect(oGain);
+            oGain.connect(dest);
+            osc.start(t);
+            osc.stop(t + dur);
+        }
+
+        playKwitisBang(pan = 0) {
+            // Iconic snappy "PAK!" firecracker pop at the peak
+            if (!this._canSpawnVoice()) return;
+            const t = this.ctx.currentTime;
+            const dur = 0.42;
+            this._trackVoice(dur);
+
+            const dest = this._createPanner(pan);
+
+            const punch = this.ctx.createOscillator();
+            punch.type = 'triangle';
+            punch.frequency.setValueAtTime(240 + Math.random() * 40, t);
+            punch.frequency.exponentialRampToValueAtTime(48, t + 0.09);
+
+            const pGain = this.ctx.createGain();
+            pGain.gain.setValueAtTime(0.62, t);
+            pGain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+
+            punch.connect(pGain);
+            pGain.connect(dest);
+            punch.start(t);
+            punch.stop(t + 0.12);
+
+            const snap = this.ctx.createBufferSource();
+            snap.buffer = this.noiseBuffer;
+
+            const hp = this.ctx.createBiquadFilter();
+            hp.type = 'bandpass';
+            hp.frequency.setValueAtTime(1900, t);
+            hp.frequency.exponentialRampToValueAtTime(650, t + dur);
+            hp.Q.setValueAtTime(0.9, t);
+
+            const sGain = this.ctx.createGain();
+            sGain.gain.setValueAtTime(0.68, t);
+            sGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+            snap.connect(hp);
+            hp.connect(sGain);
+            sGain.connect(dest);
+            snap.start(t, Math.random() * 0.6, dur);
+            snap.stop(t + dur);
+        }
+
         playFinale(pan = 0) {
             if (!this._canSpawnVoice()) return;
             this.playExplosion(1.4, pan);

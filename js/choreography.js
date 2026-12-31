@@ -18,8 +18,10 @@
             const pickType = (defaultType) => (featured && featured !== 'balanced' ? featured : defaultType);
 
             return [
-                // 0-1s: First dramatic crimson rocket launch
+                // 0-1s: First dramatic crimson rocket launch + opening Kwitis volley
                 { time: 0.05, fired: false, fn: () => this.engine.launchRocket({ xRatio: 0.5, yRatio: 0.25, type: 'chrysanthemum', colors: ['#e01e37', '#ffd76a'], sizeScale: 1.25, whistle: true }) },
+                { time: 0.45, fired: false, fn: () => this.engine.launchRocket({ xRatio: 0.28, yRatio: 0.22, type: 'kwitis', sizeScale: 1.05 }) },
+                { time: 0.72, fired: false, fn: () => this.engine.launchRocket({ xRatio: 0.72, yRatio: 0.22, type: 'kwitis', sizeScale: 1.05 }) },
 
                 // 1-2s: Spiral Rocket and Corkscrew effects
                 { time: 1.05, fired: false, fn: () => this.engine.launchRocket({ xRatio: 0.3, yRatio: 0.28, type: 'spiral', motion: 'spiral', colors: ['#ffd76a', '#e01e37'], sizeScale: 1.05 }) },
@@ -28,7 +30,11 @@
                 // 2-3s: Gold and crimson Peony explosions
                 { time: 2.1, fired: false, fn: () => this.engine.launchRocket({ xRatio: 0.24, yRatio: 0.32, type: pickType('peony'), colors: ['#ffd76a', '#d4af37'], sizeScale: 1.1 }) },
                 { time: 2.35, fired: false, fn: () => this.engine.launchRocket({ xRatio: 0.76, yRatio: 0.32, type: pickType('peony'), colors: ['#e01e37', '#b11226'], sizeScale: 1.1 }) },
-                { time: 2.65, fired: false, fn: () => this.engine.launchRocket({ xRatio: 0.5, yRatio: 0.22, type: 'peony', colors: ['#ffd76a', '#e01e37', '#fff6e9'], sizeScale: 1.2 }) },
+                { time: 2.65, fired: false, fn: () => {
+                    this.engine.launchRocket({ xRatio: 0.5, yRatio: 0.22, type: 'peony', colors: ['#ffd76a', '#e01e37', '#fff6e9'], sizeScale: 1.2 });
+                    this.engine.launchRocket({ xRatio: 0.36, yRatio: 0.26, type: 'kwitis', sizeScale: 1.0 });
+                    this.engine.launchRocket({ xRatio: 0.64, yRatio: 0.26, type: 'kwitis', sizeScale: 1.0 });
+                }},
 
                 // 3-4s: Double Helix and Ring Explosion
                 { time: 3.1, fired: false, fn: () => this.engine.launchRocket({ xRatio: 0.38, yRatio: 0.25, type: 'double-helix', colors: ['#e01e37', '#ffd76a'], sizeScale: 1.15 }) },
@@ -68,6 +74,8 @@
                 { time: 8.55, fired: false, fn: () => {
                     this.engine.launchRocket({ xRatio: 0.38, yRatio: 0.28, type: 'corkscrew', motion: 'corkscrew', colors: ['#e01e37', '#ffd76a'], sizeScale: 1.15 });
                     this.engine.launchRocket({ xRatio: 0.62, yRatio: 0.28, type: 'heart', colors: ['#e01e37', '#ffd76a'], sizeScale: 1.15 });
+                    this.engine.launchRocket({ xRatio: 0.16, yRatio: 0.2, type: 'kwitis', sizeScale: 1.1 });
+                    this.engine.launchRocket({ xRatio: 0.84, yRatio: 0.2, type: 'kwitis', sizeScale: 1.1 });
                 }},
 
                 // 9-10s: Massive grand finale with overlapping bursts
